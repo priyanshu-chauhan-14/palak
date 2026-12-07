@@ -48,7 +48,7 @@ You have two simple ways to view and enjoy the website:
 5. **Wax-Sealed Love Letter:**
    - 3D styled vintage envelope sealed with a ruby-red wax stamp.
    - Tap the seal to break it open and unfold a parchment letter written straight from the heart.
-   - Includes **"Personalize Words"** button (edit live and save) and **"Copy"** button.
+   - Select **"Fold"** to close the letter and return to the envelope.
 
 6. **Jar of Reasons Why I Love You:**
    - Illustrated glowing glass jar filled with 36+ deeply touching, sweet, and cute reasons.

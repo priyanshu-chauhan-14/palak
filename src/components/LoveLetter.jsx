@@ -79,21 +79,19 @@ export default function LoveLetter({ partnerName = "Palak" }) {
           ) : (
             /* Unfolded Letter View */
             <div className="bg-[#fffdf9] rounded-3xl p-6 sm:p-10 shadow-2xl border-2 border-rose-200/80 relative animate-fade-in text-left">
-              {/* Parchment Header Buttons */}
               <div className="flex items-center justify-between pb-4 border-b border-rose-100 mb-6">
                 <span className="text-xs font-serif-elegant font-semibold text-rose-800 flex items-center gap-1.5">
                   <Heart className="w-3.5 h-3.5 fill-rose-500 text-rose-500" />
                   Birthday Confession
                 </span>
 
-                <div className="flex items-center gap-2">
-                  <button
-                    onClick={toggleOpen}
-                    className="text-xs text-slate-500 hover:text-slate-800 bg-slate-100 px-2.5 py-1 rounded-full"
-                  >
-                    Fold
-                  </button>
-                </div>
+                <button
+                  type="button"
+                  onClick={toggleOpen}
+                  className="text-xs text-slate-500 hover:text-slate-800 bg-slate-100 px-2.5 py-1 rounded-full"
+                >
+                  Fold
+                </button>
               </div>
 
               {/* Letter Text */}
