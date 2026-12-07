@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Mail, Heart, Sparkles, Edit3, Check, Copy, Share2 } from 'lucide-react';
+import { Mail, Heart, Sparkles } from 'lucide-react';
 import confetti from 'canvas-confetti';
 
 const defaultLetter = `My Dearest Palak,
@@ -19,9 +19,7 @@ With all my heart & soul ❤️`;
 
 export default function LoveLetter({ partnerName = "Palak" }) {
   const [isOpen, setIsOpen] = useState(false);
-  const [letterContent, setLetterContent] = useState(defaultLetter);
-  const [isEditing, setIsEditing] = useState(false);
-  const [copied, setCopied] = useState(false);
+  const letterContent = defaultLetter;
 
   const toggleOpen = () => {
     if (!isOpen) {
@@ -35,12 +33,6 @@ export default function LoveLetter({ partnerName = "Palak" }) {
     } else {
       setIsOpen(false);
     }
-  };
-
-  const copyToClipboard = () => {
-    navigator.clipboard.writeText(letterContent);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
   };
 
   return (
@@ -96,22 +88,6 @@ export default function LoveLetter({ partnerName = "Palak" }) {
 
                 <div className="flex items-center gap-2">
                   <button
-                    onClick={() => setIsEditing(!isEditing)}
-                    className="text-xs text-rose-600 hover:text-rose-800 bg-rose-50 hover:bg-rose-100 px-3 py-1 rounded-full flex items-center gap-1 transition-colors border border-rose-200/50"
-                  >
-                    <Edit3 className="w-3 h-3" />
-                    <span>{isEditing ? 'Done' : 'Personalize Words'}</span>
-                  </button>
-
-                  <button
-                    onClick={copyToClipboard}
-                    className="text-xs text-rose-600 hover:text-rose-800 bg-rose-50 hover:bg-rose-100 px-3 py-1 rounded-full flex items-center gap-1 transition-colors border border-rose-200/50"
-                  >
-                    {copied ? <Check className="w-3 h-3 text-emerald-600" /> : <Copy className="w-3 h-3" />}
-                    <span>{copied ? 'Copied!' : 'Copy'}</span>
-                  </button>
-
-                  <button
                     onClick={toggleOpen}
                     className="text-xs text-slate-500 hover:text-slate-800 bg-slate-100 px-2.5 py-1 rounded-full"
                   >
@@ -121,30 +97,16 @@ export default function LoveLetter({ partnerName = "Palak" }) {
               </div>
 
               {/* Letter Text */}
-              {isEditing ? (
-                <div>
-                  <textarea
-                    value={letterContent}
-                    onChange={(e) => setLetterContent(e.target.value)}
-                    rows={12}
-                    className="w-full p-4 rounded-xl border border-rose-300 text-slate-800 font-serif-elegant text-sm leading-relaxed focus:outline-none focus:ring-2 focus:ring-rose-400 bg-amber-50/30"
-                  />
-                  <p className="text-[11px] text-rose-500 mt-2 italic">
-                    Type your personal message above. Changes update live!
+              <div className="prose prose-rose max-w-none">
+                {letterContent.split('\n\n').map((paragraph, idx) => (
+                  <p
+                    key={idx}
+                    className="font-serif-elegant text-slate-800 text-base sm:text-lg leading-relaxed mb-4 italic first-letter:text-3xl first-letter:font-bold first-letter:text-rose-600"
+                  >
+                    {paragraph}
                   </p>
-                </div>
-              ) : (
-                <div className="prose prose-rose max-w-none">
-                  {letterContent.split('\n\n').map((paragraph, idx) => (
-                    <p
-                      key={idx}
-                      className="font-serif-elegant text-slate-800 text-base sm:text-lg leading-relaxed mb-4 italic first-letter:text-3xl first-letter:font-bold first-letter:text-rose-600"
-                    >
-                      {paragraph}
-                    </p>
-                  ))}
-                </div>
-              )}
+                ))}
+              </div>
 
               {/* Decorative Stamp on bottom right */}
               <div className="mt-8 pt-4 border-t border-rose-100 flex justify-end">
